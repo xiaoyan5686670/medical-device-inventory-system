@@ -1,0 +1,135 @@
+# Medical Device Inventory System
+
+<div align="center">
+
+![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)
+![Python](https://img.shields.io/badge/python-3.11+-green.svg)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688.svg)
+![React](https://img.shields.io/badge/React-18+-61DAFB.svg)
+
+**A comprehensive medical device inventory management system built with FastAPI and React.**
+
+</div>
+
+---
+
+## ✨ Features
+
+- 📦 Real-time inventory tracking for medical devices
+- 🔍 Advanced search, filter, and categorization
+- 📊 Dashboard with analytics and reporting
+- 🔔 Low-stock alerts and expiry notifications
+- 👥 Role-based access control (Admin / Staff / Viewer)
+- 📋 Audit logs for compliance (FDA / ISO 13485)
+- 🐳 Docker-ready for easy deployment
+
+---
+
+## 🏗️ Architecture
+
+```
+medical-device-inventory-system/
+├── backend/                  # FastAPI backend
+│   ├── app/
+│   │   ├── api/v1/          # REST API routes
+│   │   ├── core/            # Config, security, dependencies
+│   │   ├── models/          # SQLAlchemy ORM models
+│   │   ├── schemas/         # Pydantic request/response schemas
+│   │   └── services/        # Business logic layer
+│   └── tests/               # Pytest test suite
+├── frontend/                 # React + TypeScript frontend
+│   └── src/
+│       ├── components/      # Reusable UI components
+│       ├── pages/           # Page-level components
+│       ├── hooks/           # Custom React hooks
+│       ├── services/        # API client (axios)
+│       └── types/           # TypeScript type definitions
+├── docs/                    # Project documentation
+├── .github/workflows/       # GitHub Actions CI/CD
+├── docker-compose.yml       # Production compose
+└── docker-compose.dev.yml   # Development compose
+```
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- Python 3.11+
+- Node.js 18+
+- Docker & Docker Compose (optional)
+
+### Option 1: Docker (Recommended)
+
+```bash
+git clone https://github.com/xiaoyan5686670/medical-device-inventory-system.git
+cd medical-device-inventory-system
+cp backend/.env.example backend/.env
+docker-compose up -d
+```
+
+Open http://localhost:3000
+
+### Option 2: Local Development
+
+**Backend:**
+
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate       # Windows: venv\Scripts\activate
+pip install -r requirements-dev.txt
+cp .env.example .env
+uvicorn app.main:app --reload
+```
+
+API docs: http://localhost:8000/docs
+
+**Frontend:**
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+App: http://localhost:3000
+
+---
+
+## 📖 Documentation
+
+- [Architecture Overview](docs/architecture.md)
+- [API Reference](docs/api-reference.md)
+- [Contributing Guide](CONTRIBUTING.md)
+
+---
+
+## 🧪 Testing
+
+```bash
+# Backend
+cd backend && pytest --cov=app tests/
+
+# Frontend
+cd frontend && npm test
+```
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+
+1. Fork the repo
+2. Create a feature branch (`git checkout -b feat/amazing-feature`)
+3. Commit your changes (`git commit -m 'feat: add amazing feature'`)
+4. Push to the branch (`git push origin feat/amazing-feature`)
+5. Open a Pull Request
+
+---
+
+## 📄 License
+
+This project is licensed under the **Apache License 2.0** — see the [LICENSE](LICENSE) file for details.
