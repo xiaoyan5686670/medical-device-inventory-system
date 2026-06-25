@@ -21,7 +21,10 @@
 - 🔔 Low-stock alerts and expiry notifications
 - 👥 Role-based access control (Admin / Staff / Viewer)
 - 📋 Audit logs for compliance (FDA / ISO 13485)
+- 🔌 **Dynamic Database Routing**: On-the-fly switching between MySQL, Apache Doris, and PostgreSQL from the UI, with an SQLite default fallback.
+- 🧠 **Dynamic AI Skills Configuration**: Enable/disable AI tools or perform prompt-tuning (changing descriptions) in real-time without restarting services.
 - 🐳 Docker-ready for easy deployment
+
 
 ---
 
@@ -69,24 +72,44 @@ cp backend/.env.example backend/.env
 docker-compose up -d
 ```
 
-Open http://localhost:3000
+Open http://localhost:3000 (LAN: use your machine IP, e.g. http://192.168.x.x:3000)
 
 ### Option 2: Local Development
 
-**Backend:**
+**Backend Setup:**
 
-```bash
-cd backend
-python -m venv venv
-source venv/bin/activate       # Windows: venv\Scripts\activate
-pip install -r requirements-dev.txt
-cp .env.example .env
-uvicorn app.main:app --reload
-```
+1. Navigate to backend directory and create virtual environment:
+   ```bash
+   cd backend
+   python -m venv venv
+   source venv/bin/activate       # Windows: venv\Scripts\activate
+   ```
+2. Install all required dependencies (including `passlib`, `python-jose`, `sse-starlette`, `httpx`, etc.):
+   ```bash
+   pip install -r requirements-dev.txt
+   ```
+3. Copy environment configuration and update settings:
+   ```bash
+   cp .env.example .env
+   ```
+4. Run migrations/start FastAPI server (it will automatically seed the default admin account: `admin` / `admin123`):
+   ```bash
+   uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+   ```
 
-API docs: http://localhost:8000/docs
+API docs will be available at: http://localhost:8000/docs
 
-**Frontend:**
+**AI Copilot Setup (Ollama):**
+
+The AI Copilot requires an Ollama server to run. You can run it locally or configure a remote IP:
+1. **Local Installation**: Download and install [Ollama](https://ollama.com).
+2. **Download Model**: Run the following command to download the Qwen2.5 model:
+   ```bash
+   ollama pull qwen2.5:7b
+   ```
+3. **Configure Connection**: If using a remote Ollama server, update `OLLAMA_BASE_URL` in `backend/.env` to point to the server's IP address (default is `http://localhost:11434`).
+
+**Frontend Setup:**
 
 ```bash
 cd frontend
@@ -94,7 +117,8 @@ npm install
 npm run dev
 ```
 
-App: http://localhost:3000
+The application will be running at: http://localhost:3000 (LAN: `http://<your-ip>:3000`, login: `admin` / `admin123`)
+
 
 ---
 
